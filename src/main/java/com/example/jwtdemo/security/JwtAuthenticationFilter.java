@@ -29,7 +29,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             FilterChain filterChain) throws ServletException, IOException {
 
         // 1. Lê o header Authorization
-        final String authHeader = request.getHeader("Auhtorization");
+        final String authHeader = request.getHeader("Authorization");
 
         // 2. Se não tem token ou não começa com "Bearer ", deixa passar
         //    (vai cair nas regras de segurança configuradas no SecurityConfig)
