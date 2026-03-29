@@ -1,6 +1,7 @@
 package com.example.jwtdemo.service;
 
 import com.example.jwtdemo.dto.RegisterRequest;
+import com.example.jwtdemo.entity.Role;
 import com.example.jwtdemo.entity.User;
 import com.example.jwtdemo.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -39,6 +40,7 @@ public class UserService implements UserDetailsService { // Interface usada pelo
                 .name(registerRequest.getName())
                 .email(registerRequest.getEmail())
                 .password(passwordEncoder.encode(registerRequest.getPassword()))
+                .role(Role.USER)
                 .build();
         return userRepository.save(user);
     }
