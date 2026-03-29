@@ -11,7 +11,7 @@ public class AuthResponse {
     private String email;
     private String role;
 
-    public AuthResponse(String token, String email, String roel) {
+    public AuthResponse(String token, String email, String role) {
         this.token = token;
         this.type = "Bearer";
         this.email = email;
