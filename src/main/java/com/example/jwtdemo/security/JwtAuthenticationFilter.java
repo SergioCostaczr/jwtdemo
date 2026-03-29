@@ -1,6 +1,5 @@
 package com.example.jwtdemo.security;
 
-import com.example.jwtdemo.service.JwtService;
 import com.example.jwtdemo.service.UserService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
