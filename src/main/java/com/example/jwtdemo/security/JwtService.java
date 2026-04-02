@@ -70,10 +70,13 @@ public class JwtService {
         return claimsResolver.apply(claims);
     }
 
+    // Extração e validação
     private Claims extractAllClaims(String token) {
         return Jwts.parser()
-                .verifyWith(getSigningKey())
+                .verifyWith(getSigningKey()) // valida o token com a assinatura
                 .build()
+                // Separa o token em header + payload + signature, e recalcula a assinatura usando a nossa chave secreta.
+                // Se a assinatura for inválida, explode aqui.
                 .parseSignedClaims(token)
                 .getPayload();
     }
